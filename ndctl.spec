@@ -7,13 +7,13 @@
 Summary:	Manage "libnvdimm" subsystem devices (Non-volatile Memory)
 Summary(pl.UTF-8):	Zarządzanie urządzeniami podsystemu "libnvdimm" (pamięci nieulotnej)
 Name:		ndctl
-Version:	84
+Version:	85
 Release:	1
 License:	LGPL v2.1+ (libraries), GPL v2+ with CC0 and MIT parts (utilities)
 Group:		Applications/System
 #Source0Download: https://github.com/pmem/ndctl/releases
 Source0:	https://github.com/pmem/ndctl/archive/v%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	a397efde4f8a02a3a13eea8e1149257d
+# Source0-md5:	c52cf5677b2b963f4f6643aa7de25d47
 URL:		https://pmem.io/ndctl/
 # or asciidoctor instead of asciidoc+xmlto
 BuildRequires:	asciidoc
@@ -267,6 +267,10 @@ rm -rf $RPM_BUILD_ROOT
 
 %meson_install
 
+# packaged as %doc
+%{__rm} $RPM_BUILD_ROOT%{_sysconfdir}/daxctl.conf.d/daxctl.example.conf \
+	$RPM_BUILD_ROOT%{_sysconfdir}/ndctl/keys/keys.readme
+
 %clean
 rm -rf $RPM_BUILD_ROOT
 
@@ -281,6 +285,7 @@ rm -rf $RPM_BUILD_ROOT
 
 %files
 %defattr(644,root,root,755)
+%doc ndctl/keys.readme
 %attr(755,root,root) %{_bindir}/ndctl
 %dir %{_sysconfdir}/ndctl
 %dir %{_sysconfdir}/ndctl/keys
