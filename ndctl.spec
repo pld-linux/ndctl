@@ -32,11 +32,12 @@ BuildRequires:	linux-libc-headers >= 7:4.15
 BuildRequires:	meson >= 0.56.0
 BuildRequires:	ninja >= 1.5
 BuildRequires:	pkgconfig
+BuildRequires:	rpm-build >= 4.6
 BuildRequires:	rpmbuild(macros) >= 2.042
 %{?with_systemd:BuildRequires:	systemd-devel}
 BuildRequires:	udev-devel
 BuildRequires:	xmlto
-Requires:	%{name}-libs = %{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -56,7 +57,8 @@ Summary:	Bash completion for ndctl command
 Summary(pl.UTF-8):	Bashowe uzupełnianie parametrów polecenia ndctl
 Group:		Applications/Shells
 Requires:	%{name} = %{version}-%{release}
-Requires:	bash-completion >= 2.0
+Requires:	bash-completion >= 1:2.0
+BuildArch:	noarch
 
 %description -n bash-completion-ndctl
 Bash completion for ndctl command.
@@ -69,7 +71,7 @@ Summary:	Management library for "libnvdimm" subsystem devices (Non-volatile Memo
 Summary(pl.UTF-8):	Biblioteka zarządzająca do urządzeń podsystemu "libnvdimm" (pamięci nieulotnej)
 License:	LGPL v2.1+
 Group:		Libraries
-Requires:	daxctl-libs = %{version}-%{release}
+Requires:	daxctl-libs%{?_isa} = %{version}-%{release}
 
 %description libs
 Management library for "libnvdimm" subsystem devices (Non-volatile
@@ -84,8 +86,8 @@ Summary:	Header files for ndctl library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki ndctl
 License:	LGPL v2.1+
 Group:		Development/Libraries
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	daxctl-devel = %{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	daxctl-devel%{?_isa} = %{version}-%{release}
 
 %description devel
 Header files for ndctl library.
@@ -98,7 +100,7 @@ Summary:	Static ndctl library
 Summary(pl.UTF-8):	Statyczna biblioteka ndctl
 License:	LGPL v2.1+
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static ndctl library.
@@ -111,8 +113,8 @@ Summary:	Manage CXL devices
 Summary(pl.UTF-8):	Zarządzanie urządzeniami CXL
 License:	GPL v2+ with CC0 and MIT parts (utilities)
 Group:		Applications/System
-Requires:	cxl-libs = %{version}-%{release}
-Requires:	libtracefs-devel >= 1.2.0
+Requires:	cxl-libs%{?_isa} = %{version}-%{release}
+Requires:	libtracefs-devel%{?_isa} >= 1.2.0
 
 %description -n cxl
 The cxl utility provices enumeration and provisioning commands for
@@ -126,8 +128,9 @@ dla platform CXL.
 Summary:	Bash completion for cxl command
 Summary(pl.UTF-8):	Bashowe uzupełnianie parametrów polecenia cxl
 Group:		Applications/Shells
-Requires:	bash-completion >= 2.0
+Requires:	bash-completion >= 1:2.0
 Requires:	cxl = %{version}-%{release}
+BuildArch:	noarch
 
 %description -n bash-completion-cxl
 Bash completion for cxl command.
@@ -152,8 +155,8 @@ Summary:	Header fiels for cxl library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki cxl
 License:	LGPL v2.1+
 Group:		Development/Libraries
-Requires:	cxl-libs = %{version}-%{release}
-Requires:	libuuid-devel
+Requires:	cxl-libs%{?_isa} = %{version}-%{release}
+Requires:	libuuid-devel%{?_isa}
 
 %description -n cxl-devel
 Header fiels for cxl library.
@@ -166,7 +169,7 @@ Summary:	Static cxl library
 Summary(pl.UTF-8):	Statyczna biblioteka cxl
 License:	LGPL v2.1+
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	cxl-devel%{?_isa} = %{version}-%{release}
 
 %description -n cxl-static
 Static cxl library.
@@ -179,7 +182,7 @@ Summary:	Manage Device-DAX instances
 Summary(pl.UTF-8):	Zarządzanie instancjami Device-DAX
 License:	GPL v2+ with CC0 and MIT parts (utilities)
 Group:		Applications/System
-Requires:	daxctl-libs = %{version}-%{release}
+Requires:	daxctl-libs%{?_isa} = %{version}-%{release}
 
 %description -n daxctl
 The daxctl utility provides enumeration and provisioning commands for
@@ -197,8 +200,9 @@ systemu plików.
 Summary:	Bash completion for daxctl command
 Summary(pl.UTF-8):	Bashowe uzupełnianie parametrów polecenia daxctl
 Group:		Applications/Shells
-Requires:	bash-completion >= 2.0
+Requires:	bash-completion >= 1:2.0
 Requires:	daxctl = %{version}-%{release}
+BuildArch:	noarch
 
 %description -n bash-completion-daxctl
 Bash completion for daxctl command.
@@ -227,8 +231,8 @@ Summary:	Header fiels for daxctl library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki daxctl
 License:	LGPL v2.1+
 Group:		Development/Libraries
-Requires:	daxctl-libs = %{version}-%{release}
-Requires:	libuuid-devel
+Requires:	daxctl-libs%{?_isa} = %{version}-%{release}
+Requires:	libuuid-devel%{?_isa}
 
 %description -n daxctl-devel
 Header fiels for daxctl library.
@@ -241,7 +245,7 @@ Summary:	Static daxctl library
 Summary(pl.UTF-8):	Statyczna biblioteka daxctl
 License:	LGPL v2.1+
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description -n daxctl-static
 Static daxctl library.
